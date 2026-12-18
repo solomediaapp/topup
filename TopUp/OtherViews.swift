@@ -367,15 +367,9 @@ struct WeeksView: View {
         let thisWeek = mondayKey == Dates.key(Dates.monday(of: Date()))
         let lastWeek = mondayKey == Dates.key(Dates.cal.date(
             byAdding: .day, value: -7, to: Dates.monday(of: Date())) ?? Date())
-        var pay = 0, topUps = 0, gst = 0, unknownNames: [String] = []
-        for p in Platform.forMode(mode) {
-            let es = entries.filter { $0.platformId == p.id }
-            if es.isEmpty { continue }
-            pay += es.reduce(0) { $0 + $1.totalCents }
-            gst += es.reduce(0) { $0 + $1.gstCents }
-            if let t = Calc.topUp(entries: es, platform: p, settings: store.settings) { topUps += t }
-            else { unknownNames.append(p.short) }
-        }
+        let totals = weekTotals(entries)
+        let pay = totals.pay, topUps = totals.topUps, gst = totals.gst
+        let unknownNames = totals.unknown
         let open = openWeek == mondayKey
         VStack(alignment: .leading, spacing: 10) {
             Button {
@@ -454,6 +448,19 @@ struct WeeksView: View {
         .padding(16)
         .background(Theme.surface)
         .clipShape(RoundedRectangle(cornerRadius: 16))
+    }
+
+    func weekTotals(_ entries: [Entry]) -> (pay: Int, topUps: Int, gst: Int, unknown: [String]) {
+        var pay = 0, topUps = 0, gst = 0, unknown: [String] = []
+        for p in Platform.forMode(mode) {
+            let es = entries.filter { $0.platformId == p.id }
+            if es.isEmpty { continue }
+            pay += es.reduce(0) { $0 + $1.totalCents }
+            gst += es.reduce(0) { $0 + $1.gstCents }
+            if let t = Calc.topUp(entries: es, platform: p, settings: store.settings) { topUps += t }
+            else { unknown.append(p.short) }
+        }
+        return (pay, topUps, gst, unknown)
     }
     func totalRow(_ label: String, _ value: String, strong: Bool = false) -> some View {
         HStack {
