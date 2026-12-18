@@ -14,8 +14,10 @@ struct EntryRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 0) {
                     Text(p.label).font(.system(size: 14, weight: .semibold))
+                        .lineLimit(1).minimumScaleFactor(0.65)
                     Text(entry.kind == "shift" ? " · shift totals" : (p.mode == .food ? " · delivery" : " · trip"))
                         .font(.system(size: 14)).foregroundStyle(Theme.dim)
+                        .lineLimit(1).minimumScaleFactor(0.65)
                 }
                 Text(detail(rate: rate)).font(.system(size: 12)).foregroundStyle(Theme.dim)
                 if !addsUp {
