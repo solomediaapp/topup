@@ -282,8 +282,8 @@ struct PeriodCard: View {
                 }
                 HStack(spacing: 8) {
                     Button("Save statement") {
-                        let minutes = min(20160, Int(((Double(stmtHours) ?? 0) * 60).rounded()))
-                        let milli = min(5_000_000, Int(((Double(stmtDistance) ?? 0) * 1000).rounded()))
+                        let minutes = min(20160, Int(((Double(stmtHours.replacingOccurrences(of: ",", with: ".")) ?? 0) * 60).rounded()))
+                        let milli = min(5_000_000, Int(((Double(stmtDistance.replacingOccurrences(of: ",", with: ".")) ?? 0) * 1000).rounded()))
                         let t = TrueUp(platformId: platform.id,
                                        periodStart: Dates.key(period.start),
                                        minutes: minutes, distanceMilli: milli)

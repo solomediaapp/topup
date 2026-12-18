@@ -225,6 +225,7 @@ struct LogView: View {
             .overlay(RoundedRectangle(cornerRadius: 16)
                 .stroke(active == field ? platform.color : Color.clear, lineWidth: 2))
             .clipShape(RoundedRectangle(cornerRadius: 16))
+            .contentShape(Rectangle())
         }
     }
     func moneyDisplay(_ f: Field) -> String {
@@ -355,12 +356,14 @@ struct LogView: View {
                     HStack(spacing: 6) {
                         ForEach(rows[row], id: \.self) { key in
                             Button(key) { tapKey(key) }
-                                .font(.system(size: 24, weight: .semibold, design: .monospaced))
+                                .font(.system(size: key == "." ? 30 : 24, weight: .semibold, design: .monospaced))
                                 .foregroundStyle(Theme.text)
+                                .opacity(key == "." && (active == .minutes || active == .started || active == .stopped) ? 0.3 : 1)
                                 .frame(maxWidth: .infinity)
                                 .frame(height: keyH)
                                 .background(Theme.surface)
                                 .clipShape(RoundedRectangle(cornerRadius: 14))
+                                .contentShape(Rectangle())
                         }
                     }
                 }
@@ -372,12 +375,14 @@ struct LogView: View {
                     .frame(maxWidth: .infinity).frame(height: keyH * 2 + 6)
                     .background(Theme.surface2)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .contentShape(Rectangle())
                 Button(submitLabel) { submit() }
                     .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(.black)
                     .frame(maxWidth: .infinity).frame(height: keyH * 2 + 6)
                     .background(platform.color)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .contentShape(Rectangle())
             }
             .frame(width: 86)
         }
@@ -486,7 +491,7 @@ struct LogView: View {
         } else {
             if let dot = v.firstIndex(of: ".") {
                 let decimals = v.distance(from: v.index(after: dot), to: v.endIndex)
-                if decimals >= 2 { return }
+                if decimals >= (active == .distance ? 3 : 2) { return }
             }
             if v.filter(\.isNumber).count >= 9 { return }
             if v == "0" { v = key } else { v += key }
