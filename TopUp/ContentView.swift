@@ -17,7 +17,6 @@ struct ContentView: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            Theme.bg.ignoresSafeArea()
             VStack(spacing: 0) {
                 if tab == .log {
                     LogView(mode: $mode, platformId: $platformId, tab: $tab,
@@ -55,6 +54,7 @@ struct ContentView: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
+        .background(Theme.bg.ignoresSafeArea())
         .foregroundStyle(Theme.text)
         .preferredColorScheme(.dark)
         .onChange(of: toast?.id) { _ in
@@ -195,14 +195,14 @@ struct HeaderView: View {
                     }
                     HStack(spacing: 4) {
                         Text("\(mode == .food ? "all apps pay" : "driving pay") \(money(pay)) +")
-                            .font(.system(size: 13, weight: .semibold, design: .monospaced))
+                            .font(.system(size: 12, weight: .semibold, design: .monospaced))
                         Text("top-ups \(money(topUps))\(unknown ? " + ?" : "")")
-                            .font(.system(size: 13, design: .monospaced)).foregroundStyle(Theme.lime)
+                            .font(.system(size: 12, design: .monospaced)).foregroundStyle(Theme.lime)
                     }
                     HStack(spacing: 6) {
                         Circle().fill(platform.color).frame(width: 8, height: 8)
                         Text(selectedLine(selPay: selPay, selTop: selTop, period: period))
-                            .font(.system(size: 13, design: .monospaced))
+                            .font(.system(size: 12, design: .monospaced))
                     }
                 }
                 Spacer()
@@ -222,20 +222,24 @@ struct HeaderView: View {
                 Text("Today base \(money(todayBase))")
                     .font(.system(size: 13, weight: .semibold, design: .monospaced))
             }
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 3).fill(Theme.surface2)
-                    RoundedRectangle(cornerRadius: 3).fill(Theme.accent)
-                        .frame(width: geo.size.width * progress)
+            HStack(spacing: 12) {
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        RoundedRectangle(cornerRadius: 3).fill(Theme.surface2)
+                        RoundedRectangle(cornerRadius: 3).fill(Theme.accent)
+                            .frame(width: geo.size.width * progress)
+                    }
                 }
-            }
-            .frame(height: slim ? 4 : 6)
-            if purchases.unlocked {
-                Text("GST owing \(money(gst)) · Set aside \(trimNum(store.settings.setAsidePercent))% \(money(setAside))")
-                    .font(.system(size: 12, design: .monospaced)).foregroundStyle(Theme.dim)
-            } else {
-                Text("GST owing \(money(gst))")
-                    .font(.system(size: 12, design: .monospaced)).foregroundStyle(Theme.dim)
+                .frame(height: 4)
+                if purchases.unlocked {
+                    Text("GST owing \(money(gst)) · Set aside \(trimNum(store.settings.setAsidePercent))% \(money(setAside))")
+                        .font(.system(size: 12, design: .monospaced)).foregroundStyle(Theme.dim)
+                        .lineLimit(1).fixedSize()
+                } else {
+                    Text("GST owing \(money(gst))")
+                        .font(.system(size: 12, design: .monospaced)).foregroundStyle(Theme.dim)
+                        .lineLimit(1).fixedSize()
+                }
             }
             if unknown {
                 let names = platforms.filter {

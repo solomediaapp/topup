@@ -94,7 +94,7 @@ struct LogView: View {
     }
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 6) {
             HeaderView(mode: mode, platform: platform, slim: true)
             tabBar
             if let editState {
@@ -139,7 +139,7 @@ struct LogView: View {
             platformStrip
         }
         .padding(.horizontal, 16)
-        .padding(.top, 8)
+        .padding(.top, 4)
         .onAppear { loadEditIfNeeded() }
         .onChange(of: editState?.entry.id) { _ in loadEditIfNeeded() }
         .onChange(of: platformId) { _ in
@@ -183,9 +183,9 @@ struct LogView: View {
                             }
                         }
                     }
-                    .font(.system(size: 13, weight: kind == k ? .semibold : .regular))
+                    .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(kind == k ? .black : Theme.dim)
-                    .frame(maxWidth: .infinity).frame(height: 40)
+                    .frame(maxWidth: .infinity).frame(height: 36)
                     .background(kind == k ? platform.color : Color.clear)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
                     .disabled(platform.isFlex && k == "delivery")
@@ -194,12 +194,20 @@ struct LogView: View {
             }
             .padding(4).background(Theme.surface)
             .clipShape(RoundedRectangle(cornerRadius: 12))
-            DatePicker("", selection: $date, displayedComponents: .date)
-                .labelsHidden()
-                .frame(width: 144, height: 48)
-                .background(Theme.surface)
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-                .colorScheme(.dark)
+            ZStack {
+                Text(date.formatted(.dateTime.month().day().year()))
+                    .font(.system(size: 14, design: .monospaced))
+                    .foregroundStyle(Theme.text)
+                    .lineLimit(1).minimumScaleFactor(0.8)
+                DatePicker("", selection: $date, displayedComponents: .date)
+                    .labelsHidden()
+                    .datePickerStyle(.compact)
+                    .opacity(0.011)
+                    .colorScheme(.dark)
+            }
+            .frame(width: 144, height: 44)
+            .background(Theme.surface)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
         }
     }
 
@@ -212,7 +220,7 @@ struct LogView: View {
                     .foregroundStyle(Theme.text)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 12).padding(.vertical, 8)
+            .padding(.horizontal, 12).padding(.vertical, 4)
             .background(active == field ? Theme.surface2 : Theme.surface)
             .overlay(RoundedRectangle(cornerRadius: 16)
                 .stroke(active == field ? platform.color : Color.clear, lineWidth: 2))
@@ -254,12 +262,12 @@ struct LogView: View {
                 if minutes > 0 {
                     HStack(spacing: 4) {
                         Text("= \(minutes) min")
-                            .font(.system(size: 13, design: .monospaced)).foregroundStyle(Theme.lime)
+                            .font(.system(size: 13)).foregroundStyle(Theme.lime)
                         Text("engaged\(timeMode == "range" && (rangeMinutes ?? 0) > 0 && isPastMidnight ? " (past midnight)" : "")")
                             .font(.system(size: 12)).foregroundStyle(Theme.dim)
                     }
                 } else {
-                    Text("Engaged time · opt").font(.system(size: 12)).foregroundStyle(Theme.dim)
+                    Text("Engaged time · opt").font(.system(size: 14)).foregroundStyle(Theme.dim)
                 }
                 Spacer()
                 HStack(spacing: 4) {
@@ -268,7 +276,7 @@ struct LogView: View {
                             if t == "minutes", let m = rangeMinutes { values[.minutes] = String(m) }
                             timeMode = t
                         }
-                        .font(.system(size: 13, weight: timeMode == t ? .semibold : .regular))
+                        .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(timeMode == t ? .black : Theme.dim)
                         .frame(width: 100, height: 32)
                         .background(timeMode == t ? platform.color : Color.clear)
@@ -340,40 +348,39 @@ struct LogView: View {
 
     var pad: some View {
         let rows: [[String]] = [["7", "8", "9"], ["4", "5", "6"], ["1", "2", "3"], [".", "0", "⌫"]]
-        return VStack(spacing: 6) {
-            ForEach(0..<4, id: \.self) { row in
-                HStack(spacing: 6) {
-                    ForEach(rows[row], id: \.self) { key in
-                        Button(key) { tapKey(key) }
-                            .font(.system(size: 24, weight: .semibold, design: .monospaced))
-                            .foregroundStyle(Theme.text)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 52)
-                            .background(Theme.surface)
-                            .clipShape(RoundedRectangle(cornerRadius: 16))
-                    }
-                    if row < 2 {
-                        Button("Next") { nextField() }
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundStyle(Theme.text)
-                            .frame(maxWidth: .infinity).frame(height: 52)
-                            .background(Theme.surface2)
-                            .clipShape(RoundedRectangle(cornerRadius: 16))
-                    } else if row == 2 {
-                        Button(submitLabel) { submit() }
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundStyle(.black)
-                            .frame(maxWidth: .infinity).frame(height: 110)
-                            .background(platform.color)
-                            .clipShape(RoundedRectangle(cornerRadius: 16))
-                            .offset(y: 29)
-                    } else {
-                        Color.clear.frame(maxWidth: .infinity).frame(height: 52)
+        let keyH: CGFloat = 40
+        return HStack(alignment: .top, spacing: 6) {
+            VStack(spacing: 6) {
+                ForEach(0..<4, id: \.self) { row in
+                    HStack(spacing: 6) {
+                        ForEach(rows[row], id: \.self) { key in
+                            Button(key) { tapKey(key) }
+                                .font(.system(size: 24, weight: .semibold, design: .monospaced))
+                                .foregroundStyle(Theme.text)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: keyH)
+                                .background(Theme.surface)
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
                     }
                 }
             }
+            VStack(spacing: 6) {
+                Button("Next") { nextField() }
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(Theme.text)
+                    .frame(maxWidth: .infinity).frame(height: keyH * 2 + 6)
+                    .background(Theme.surface2)
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                Button(submitLabel) { submit() }
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(.black)
+                    .frame(maxWidth: .infinity).frame(height: keyH * 2 + 6)
+                    .background(platform.color)
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
+            .frame(width: 86)
         }
-        .padding(.bottom, 0)
     }
     var submitLabel: String {
         editing ? "Save" : (kind == "shift" ? "Add shift" : "Add")
@@ -384,9 +391,9 @@ struct LogView: View {
             HStack(spacing: 4) {
                 ForEach([Mode.food, Mode.driving], id: \.self) { m in
                     Button(m == .food ? "Food" : "Driving") { switchMode(m) }
-                        .font(.system(size: 13, weight: mode == m ? .bold : .regular))
+                        .font(.system(size: 14, weight: .bold))
                         .foregroundStyle(mode == m ? Theme.onAccent : Theme.dim)
-                        .frame(width: 66, height: 36)
+                        .frame(width: 66, height: 32)
                         .background(mode == m ? Theme.accent : Color.clear)
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
@@ -396,11 +403,14 @@ struct LogView: View {
             Button {
                 tab = .history
             } label: {
-                HStack {
+                HStack(spacing: 6) {
                     Text("Today").font(.system(size: 14, weight: .semibold))
-                    Text(todaySummary).font(.system(size: 13)).foregroundStyle(Theme.dim)
-                    Spacer()
+                        .lineLimit(1).fixedSize()
+                    Text(todaySummary).font(.system(size: 12)).foregroundStyle(Theme.dim)
+                        .lineLimit(1).minimumScaleFactor(0.75)
+                    Spacer(minLength: 4)
                     Text("History ›").font(.system(size: 13)).foregroundStyle(Theme.dim)
+                        .lineLimit(1).fixedSize()
                 }
                 .padding(.horizontal, 12).frame(height: 44)
                 .background(Theme.surface)
@@ -434,7 +444,7 @@ struct LogView: View {
                             .font(.system(size: 11)).foregroundStyle(Theme.dim)
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, 4)
                     .background(p.id == platformId ? Theme.surface : Color.clear)
                     .overlay(alignment: .top) {
                         if p.id == platformId {
