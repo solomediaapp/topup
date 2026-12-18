@@ -80,7 +80,7 @@ struct Entry: Identifiable, Codable, Equatable {
     var baseCents: Int {
         switch platformId {
         case "uber_eats", "uber_rideshare", "lyft": return amountCents
-        case "skip": return amountCents - tipsCents - gstCents
+        case "skip": return amountCents - gstCents // amount is transit pay (GST inside), tips are separate
         default: return max(0, amountCents - tipsCents - gstCents)
         }
     }
