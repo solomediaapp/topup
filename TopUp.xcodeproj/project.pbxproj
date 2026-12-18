@@ -1,0 +1,300 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		E717AF077A90E76C0B26B528 /* TopUpApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50D01E9FBD77FC95186E606 /* TopUpApp.swift */; };
+		FD825685184AF3166D56C1B1 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C564D8E6C880B7838D5AF748 /* Models.swift */; };
+		FD825685184AF3166D56C1B9 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C564D8E6C880B7838D5AF749 /* SettingsView.swift */; };
+		636C190C5C5A33671FFB8765 /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66E15892DA761AAE7A94C379 /* LogView.swift */; };
+		9FF2EA8E94F5AE97E000DA72 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFE64F22C8012EA329C390A3 /* ContentView.swift */; };
+		DCE586702810656C9309B0AB /* OtherViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02172FBF5F63A83D109F447B /* OtherViews.swift */; };
+		CB66F24ADB2B00B9E922AF27 /* PurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3979ABD53EE507EA191C009E /* PurchaseManager.swift */; };
+		C326E9186571C1547FB934D2 /* AdBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0949EAF9257B95E4D064C8EC /* AdBanner.swift */; };
+		D0ADC22F3C046CC76298F620 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 05529D7BAF9BE1F1AD75AA78 /* Assets.xcassets */; };
+		20CD55FDC0C8D7F78C3D009F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 5CF14B313FD4E6448DE38EE2 /* LaunchScreen.storyboard */; };
+		77A508326547420EA9DA2F8F /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 78B9C3D0233AE89C4A2304B7 /* GoogleMobileAds */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F50D01E9FBD77FC95186E606 /* TopUpApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopUpApp.swift; sourceTree = "<group>"; };
+		C564D8E6C880B7838D5AF748 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		C564D8E6C880B7838D5AF749 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		66E15892DA761AAE7A94C379 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
+		FFE64F22C8012EA329C390A3 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		02172FBF5F63A83D109F447B /* OtherViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OtherViews.swift; sourceTree = "<group>"; };
+		3979ABD53EE507EA191C009E /* PurchaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseManager.swift; sourceTree = "<group>"; };
+		0949EAF9257B95E4D064C8EC /* AdBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdBanner.swift; sourceTree = "<group>"; };
+		05529D7BAF9BE1F1AD75AA78 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8873151C067A966D8A2B0623 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5CF14B313FD4E6448DE38EE2 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		11B24D6CED649192699278AA /* TopUp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TopUp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0B0EAC1C67A2F2EB9E6EB6F7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77A508326547420EA9DA2F8F /* GoogleMobileAds in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		CC5D242D023A9271190EA7C6 = {
+			isa = PBXGroup;
+			children = (
+				C3542C2315EC89D56E9D0E8A /* TopUp */,
+				AE7805B56D1DCAFAA071416F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C3542C2315EC89D56E9D0E8A = {
+			isa = PBXGroup;
+			children = (
+				05529D7BAF9BE1F1AD75AA78 /* Assets.xcassets */,
+				5CF14B313FD4E6448DE38EE2 /* LaunchScreen.storyboard */,
+				F50D01E9FBD77FC95186E606 /* TopUpApp.swift */,
+				C564D8E6C880B7838D5AF748 /* Models.swift */,
+				C564D8E6C880B7838D5AF749 /* SettingsView.swift */,
+				66E15892DA761AAE7A94C379 /* LogView.swift */,
+				FFE64F22C8012EA329C390A3 /* ContentView.swift */,
+				02172FBF5F63A83D109F447B /* OtherViews.swift */,
+				3979ABD53EE507EA191C009E /* PurchaseManager.swift */,
+				0949EAF9257B95E4D064C8EC /* AdBanner.swift */,
+				8873151C067A966D8A2B0623 /* Info.plist */,
+			);
+			path = TopUp;
+			sourceTree = "<group>";
+		};
+		AE7805B56D1DCAFAA071416F = {
+			isa = PBXGroup;
+			children = (
+				11B24D6CED649192699278AA /* TopUp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+			isa = PBXGroup;
+			children = (
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9DE5CAF1392375F0A2F229FD /* TopUp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E354ABF77BE4476CD2E70478 /* Build configuration list for PBXNativeTarget "TopUp" */;
+			buildPhases = (
+				9261F04E014268C1FB6C1C5E /* Sources */,
+				0B0EAC1C67A2F2EB9E6EB6F7 /* Frameworks */,
+				B04831CC372489EBF0287850 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TopUp;
+			packageProductDependencies = (
+				78B9C3D0233AE89C4A2304B7 /* GoogleMobileAds */,
+			);
+			productName = TopUp;
+			productReference = 11B24D6CED649192699278AA /* TopUp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F2D73F39FCAE40849E2A71FE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					9DE5CAF1392375F0A2F229FD = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = C8E3499B270FB13C7A9E2923 /* Build configuration list for PBXProject "TopUp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = CC5D242D023A9271190EA7C6;
+			packageReferences = (
+				42DCCC48113C0BB53D6B4337 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+			);
+			productRefGroup = AE7805B56D1DCAFAA071416F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9DE5CAF1392375F0A2F229FD /* TopUp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B04831CC372489EBF0287850 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D0ADC22F3C046CC76298F620 /* Assets.xcassets in Resources */,
+				20CD55FDC0C8D7F78C3D009F /* LaunchScreen.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9261F04E014268C1FB6C1C5E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E717AF077A90E76C0B26B528 /* TopUpApp.swift in Sources */,
+				FD825685184AF3166D56C1B1 /* Models.swift in Sources */,
+				FD825685184AF3166D56C1B9 /* SettingsView.swift in Sources */,
+				636C190C5C5A33671FFB8765 /* LogView.swift in Sources */,
+				9FF2EA8E94F5AE97E000DA72 /* ContentView.swift in Sources */,
+				DCE586702810656C9309B0AB /* OtherViews.swift in Sources */,
+				CB66F24ADB2B00B9E922AF27 /* PurchaseManager.swift in Sources */,
+				C326E9186571C1547FB934D2 /* AdBanner.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		42DCCC48113C0BB53D6B4337 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		78B9C3D0233AE89C4A2304B7 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 42DCCC48113C0BB53D6B4337 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+/* Begin XCBuildConfiguration section */
+		D33AAFE35EDBC07AD2F20989 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AXS282RR26;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TopUp/Info.plist;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "$(inherited) -ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.solomediaapps.topup;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMBED_LIBRARIES_WITH_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A4F6FDF00412DAC7A3965672 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AXS282RR26;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TopUp/Info.plist;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "$(inherited) -ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.solomediaapps.topup;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMBED_LIBRARIES_WITH_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		184B519F8E1416CCE38CFFD7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A824290273A346217D9BE6F4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E354ABF77BE4476CD2E70478 /* Build configuration list for PBXNativeTarget "TopUp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D33AAFE35EDBC07AD2F20989 /* Debug */,
+				A4F6FDF00412DAC7A3965672 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C8E3499B270FB13C7A9E2923 /* Build configuration list for PBXProject "TopUp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				184B519F8E1416CCE38CFFD7 /* Debug */,
+				A824290273A346217D9BE6F4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F2D73F39FCAE40849E2A71FE /* Project object */;
+}

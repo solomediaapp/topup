@@ -1,0 +1,8 @@
+build/
+*.xcarchive
+xcuserdata/
+*.ipa
+secrets/
+.DS_Store
+secrets/
+assets/
